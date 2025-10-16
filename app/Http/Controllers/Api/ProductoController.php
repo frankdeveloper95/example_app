@@ -41,6 +41,7 @@ class ProductoController extends Controller
     public function show(string $id)
     {
         $producto = Product::findOrFail($id);
+        $producto->load('categoria');
         return response()->json($producto);
     }
 
@@ -75,6 +76,6 @@ class ProductoController extends Controller
             return response()->json(['message' => 'Producto no encontrado'], 404);
         }
         $product->delete();
-        return response()->json(['message' => 'Producto eliminado'],Response::HTTP_NO);
+        return response()->json(['message' => 'Producto eliminado', 'producto' => $product]);
     }
 }

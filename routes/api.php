@@ -11,7 +11,7 @@ Route::get('/user', function (Request $request) {
 
 //Category
 Route::prefix('category')->group(function () {
-    Route::get("/get", [CategoriaController::class, "index"]);
+    Route::get("/getAll", [CategoriaController::class, "index"]);
     Route::get("/{id}", [CategoriaController::class, "show"]);
     Route::post("/save", [CategoriaController::class, "store"]);
     Route::put("/update/{id}", [CategoriaController::class, "update"]);
@@ -20,7 +20,7 @@ Route::prefix('category')->group(function () {
 
 //Product
 Route::prefix('product')->group(function () {
-    Route::get("/get", [ProductoController::class, "index"]);
+    Route::get("/getAll", [ProductoController::class, "index"]);
     Route::get("/{id}", [ProductoController::class, "show"]);
     Route::post("/save", [ProductoController::class, "store"]);
     Route::put("/update/{id}", [ProductoController::class, "update"]);
