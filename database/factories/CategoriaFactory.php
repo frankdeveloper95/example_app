@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Categoria;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -14,10 +15,14 @@ class CategoriaFactory extends Factory
      *
      * @return array<string, mixed>
      */
+    protected $model = Categoria::class;
+
     public function definition(): array
     {
         return [
-            //
+            'nombre' => $this->faker->unique()->word(2, true),
+            'descripcion' => $this->faker->sentence(),
+            'activa' => $this->faker->boolean(90),
         ];
     }
 }

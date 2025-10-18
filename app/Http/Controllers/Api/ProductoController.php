@@ -15,6 +15,7 @@ class ProductoController extends Controller
     public function index()
     {
         $product = Product::all();
+        $product->load('categoria');
         return response()->json($product);
     }
 
@@ -32,7 +33,7 @@ class ProductoController extends Controller
             'activa' => 'boolean',
         ]);
         $product = Product::create($request->all());
-        return response()->json($product);
+        return response()->json($product, 201);
     }
 
     /**
